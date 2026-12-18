@@ -152,11 +152,11 @@ export const projects: Project[] = [
     org: "Personal project",
     dates: null,
     description:
-      "Designed a 2-layer synchronous buck (step-down) converter PCB around a TI TPS2832 gate driver with two power MOSFETs. Added op-amp current sensing on a 0.5 ohm shunt and a solid ground plane; DRC-clean and ordered from JLCPCB.",
+      "Designed a 2-layer synchronous buck (step-down) converter PCB around a TI TPS2832 gate driver with two power MOSFETs. Added op-amp current sensing on a 0.5 ohm shunt and a solid ground plane. The board was DRC-clean and ordered from JLCPCB, and is now assembled and tested.",
     facts: [
       "TPS2832 gate driver, two power MOSFETs",
       "Op-amp current sensing on a 0.5 ohm shunt",
-      "DRC-clean, ordered from JLCPCB",
+      "DRC-clean, assembled and tested",
     ],
     tags: ["KiCad", "2-layer PCB", "Power electronics"],
     image: null,
@@ -243,6 +243,14 @@ export const experience: {
   dates: string;
   bullets: string[];
 }[] = [
+  {
+    role: "Electrical Team Member",
+    dates: "October 2026 to present",
+    org: "Texas Speedboat Racing, UT Austin",
+    bullets: [
+      "UT Austin team building an RC-driven boat for the Uncrewed Open division of ASNE PEP27, racing in Portsmouth, VA, in April 2027",
+    ],
+  },
   {
     role: "Electrical Lead",
     dates: "2024 to 2026",
