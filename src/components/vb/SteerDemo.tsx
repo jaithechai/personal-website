@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useAnimationFrame, useReducedMotion } from "framer-motion";
+import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 import "./steer.css";
 
 // Closed loop, so the lap repeats with no jump.
@@ -12,6 +12,8 @@ const LOOK = 46; // px of road ahead used for the steering arrow
 // Plays on its own: a car follows a winding road, an arrow shows which way it steers.
 export default function SteerDemo() {
   const reduce = !!useReducedMotion();
+  const wrap = useRef<HTMLDivElement>(null);
+  const seen = useInView(wrap);
   const path = useRef<SVGPathElement>(null);
   const car = useRef<SVGGElement>(null);
   const arrow = useRef<SVGGElement>(null);
@@ -39,11 +41,11 @@ export default function SteerDemo() {
 
   useEffect(() => place(1200), []); // first frame, and the only frame under reduced motion
   useAnimationFrame((t) => {
-    if (!reduce) place(t);
+    if (!reduce && seen) place(t);
   });
 
   return (
-    <div className="pb-demo pb-dark">
+    <div ref={wrap} className="pb-demo pb-dark">
       <div className="pb-demo-head">
         <h4 className="pb-demo-title">FOLLOW THE ROAD</h4>
         <span className="pb-demo-out" aria-hidden="true">

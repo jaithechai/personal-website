@@ -46,8 +46,9 @@ export default function Board({ children }: { children: ReactNode }) {
       data-mask={layers.mask ? "on" : "off"}
     >
       <Preloader />
-      {children}
+      {/* Before the content so keyboard users reach the section links first; it is position: fixed. */}
       <Dock lenisRef={lenisRef} layers={layers} setLayers={setLayers} />
+      {children}
     </div>
   );
 }

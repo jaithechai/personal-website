@@ -8,7 +8,8 @@ export default function Awards() {
         <h2 className="pb-giant pb-giant-xl">Awards</h2>
       </div>
       {/* The list is rendered twice so the loop has no seam; the second copy is hidden from screen readers. */}
-      <div className="pb-tp-row">
+      {/* Focusable so keyboard and touch users can stop the loop. */}
+      <div className="pb-tp-row" tabIndex={0} role="group" aria-label="Awards, pauses while focused">
         <ul className="pb-tp-track" aria-label="Awards">
         {[...awards, ...awards].map((a, n) => { const i = n % awards.length; return (
           <li key={n} className="pb-tp" aria-hidden={n >= awards.length || undefined}>

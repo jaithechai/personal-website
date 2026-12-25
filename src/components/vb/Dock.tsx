@@ -41,6 +41,9 @@ export default function Dock({
     e.preventDefault();
     if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: 0 });
     else el.scrollIntoView();
+    // Move focus too, or the next Tab carries on from the nav instead of the chosen section.
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
   };
 
   const toggles: [keyof Layers, string, string][] = [

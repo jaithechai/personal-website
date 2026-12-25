@@ -2,6 +2,8 @@
 
 A portfolio website built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
+Live at https://jai-portfolio-cyan.vercel.app
+
 ## Quick start
 
 ```bash
@@ -16,16 +18,12 @@ Open http://localhost:3000 in your browser.
 ```text
 src/
 ├── app/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
+│   ├── (board)/        the home page, drawn as a circuit board
+│   ├── a/              an earlier poster design, not indexed
+│   └── layout.tsx      page metadata
 ├── components/
-│   ├── Navigation.tsx
-│   ├── Hero.tsx
-│   ├── About.tsx
-│   ├── Work.tsx
-│   ├── Contact.tsx
-│   └── Footer.tsx
+│   └── vb/             home page sections and interactive demos
 └── lib/
-    └── utils.ts
+    └── content.ts      all the text on the home page
+public/                 images and KiCad board layers
 ```
