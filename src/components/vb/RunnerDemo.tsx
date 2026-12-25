@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import PauseButton from "./PauseButton";
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 import "./runner.css";
 
@@ -46,6 +47,7 @@ function phase(ms: number, S: number[]) {
 // Plays on its own once it is on screen: the robot delivers to each table in turn, seen from above.
 export default function RunnerDemo() {
   const reduce = !!useReducedMotion();
+  const [paused, setPaused] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const seen = useInView(wrap, { amount: 0.6 });
   const clock = useRef(0);
@@ -76,7 +78,7 @@ export default function RunnerDemo() {
 
   useEffect(() => place(1700), []); // first frame, and the only frame under reduced motion
   useAnimationFrame((_, delta) => {
-    if (reduce || !seen) return;
+    if (reduce || !seen || paused) return;
     clock.current += delta;
     place(clock.current);
   });
@@ -85,6 +87,7 @@ export default function RunnerDemo() {
     <div ref={wrap} className="pb-demo pb-dark">
       <div className="pb-demo-head">
         <h4 className="pb-demo-title">ON THE FLOOR</h4>
+        <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} />
         <span className="pb-demo-out" aria-hidden="true">
           ROBOT: <b ref={out}>HOME</b>
         </span>

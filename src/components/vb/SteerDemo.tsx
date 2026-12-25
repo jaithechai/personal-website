@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import PauseButton from "./PauseButton";
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 import "./steer.css";
 
@@ -12,6 +13,7 @@ const LOOK = 46; // px of road ahead used for the steering arrow
 // Plays on its own: a car follows a winding road, an arrow shows which way it steers.
 export default function SteerDemo() {
   const reduce = !!useReducedMotion();
+  const [paused, setPaused] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const seen = useInView(wrap);
   const path = useRef<SVGPathElement>(null);
@@ -40,14 +42,18 @@ export default function SteerDemo() {
   };
 
   useEffect(() => place(1200), []); // first frame, and the only frame under reduced motion
-  useAnimationFrame((t) => {
-    if (!reduce && seen) place(t);
+  const clock = useRef(1200);
+  useAnimationFrame((_, delta) => {
+    if (reduce || !seen || paused) return;
+    clock.current += delta;
+    place(clock.current);
   });
 
   return (
     <div ref={wrap} className="pb-demo pb-dark">
       <div className="pb-demo-head">
         <h4 className="pb-demo-title">FOLLOW THE ROAD</h4>
+        <PauseButton paused={paused} onToggle={() => setPaused((p) => !p)} />
         <span className="pb-demo-out" aria-hidden="true">
           STEERING: <b ref={out}>STRAIGHT</b>
         </span>

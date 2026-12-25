@@ -358,13 +358,13 @@
   font-family: var(--pb-f-body), system-ui, sans-serif;
   font-size: clamp(15px, 1.6vw, 20px);
   line-height: 1.35;
-  color: #f3f1e7;
+  color: var(--pb-silk);
 }
 
 .pb-hero-seeking {
   display: block;
   margin-top: 4px;
-  color: #e3b555;
+  color: var(--pb-gold-text);
 }
 
 @media (max-width: 360px) {
@@ -708,6 +708,21 @@
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--pb-silk);
+}
+.pb-demo-pause {
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--pb-silk);
+  border: 1px solid var(--pb-silk);
+  font-family: var(--pb-f-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-demo-pause {
+    display: none; /* nothing moves */
+  }
 }
 .pb-demo-out b {
   color: var(--pb-gold-text);

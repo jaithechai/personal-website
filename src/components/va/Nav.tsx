@@ -34,6 +34,9 @@ export default function Nav() {
       .__paLenis;
     if (lenis) lenis.scrollTo(el);
     else el.scrollIntoView();
+    // Move focus too, or the next Tab stays in the nav.
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
   };
 
   return (
