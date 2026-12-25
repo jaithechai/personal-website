@@ -4,12 +4,23 @@ import { useEffect, useState } from "react";
 
 type Phase = "route" | "drc" | "wipe" | "done";
 
+// sessionStorage throws when the browser blocks site storage; then the preloader just plays every time.
+function seen(mark?: boolean) {
+  try {
+    if (mark) sessionStorage.setItem("pb-seen", "1");
+    return !!sessionStorage.getItem("pb-seen");
+  } catch {
+    return false;
+  }
+}
+
 export default function Preloader() {
   const [phase, setPhase] = useState<Phase>("route");
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Shown once per browser session; the key also drives the pre-paint script in (board)/layout.tsx.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || seen()) {
       setPhase("done");
       return;
     }
@@ -23,7 +34,10 @@ export default function Preloader() {
     raf = requestAnimationFrame(tick);
     const a = setTimeout(() => setPhase("drc"), 900);
     const b = setTimeout(() => setPhase("wipe"), 1150);
-    const c = setTimeout(() => setPhase("done"), 1500);
+    const c = setTimeout(() => {
+      seen(true);
+      setPhase("done");
+    }, 1500);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(a);

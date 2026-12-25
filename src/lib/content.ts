@@ -10,6 +10,8 @@ export const person = {
   ],
   aboutIntro:
     "I'm Jai, an Electrical and Computer Engineering student at UT Austin. I want to build things that have a real-world application and can help people.",
+  focus: "Circuit board design, electrical systems, and machine learning",
+  seeking: "Looking for a Summer 2027 internship",
   workIntro:
     "These are the projects and roles that best show how I work. I like hands-on problems with clear goals.",
   school: "UT Austin",
@@ -110,7 +112,7 @@ export const projects: Project[] = [
     org: "Plano Green Team",
     dates: "2024 to 2026",
     description:
-      "Designed all 5 of the car's circuits in KiCad over three seasons, drew the wiring diagrams, and built each: motor (HV), aux (LV), telemetry and array. Designed the high-voltage system from a 1,150 W solar array and 5.2 kWh pack (52.1 V, 100 Ah) through disconnects and contactors to the motor controller and motor, routed to keep EMI out of the sensor and control lines, and sized wire gauges and fuse ratings from each load's expected current draw. Built the LV aux system for lights and horn, the steering-wheel RF relay remote for turn signals, hazards and horn, and the Raspberry Pi telemetry hardware measuring pack voltage, state of charge and MPPT input power. Traced a race-day throttle loss to the motor controller overheating at 180 F, had the HV box ventilated with intake and exhaust holes and a fan, and the car finished the race.",
+      "Designed all 5 of the car's circuits in KiCad over three seasons and built each: motor (HV), aux (LV), telemetry and array. The high-voltage system runs from a 1,150 W solar array and 5.2 kWh pack (52.1 V, 100 Ah) through disconnects and contactors to the motor controller and motor. Built the steering-wheel RF relay remote and the Raspberry Pi telemetry hardware. Traced a race-day throttle loss to the motor controller overheating at 180 F, had the HV box ventilated, and the car finished the race.",
     facts: [
       "2nd in Advanced Classic, 2026 Solar Car Challenge",
       "$50,000+ raised from 30+ sponsors",
@@ -195,8 +197,8 @@ export const projects: Project[] = [
       "Presented to faculty and graduate mentors",
     ],
     tags: ["Python", "scikit-learn", "GridSearchCV", "Seaborn", "Computer Vision"],
-    image: "/work-cnn.png",
-    imageSize: { width: 952, height: 640 },
+    image: null,
+    imageSize: null,
     links: [],
   },
   {
@@ -375,7 +377,7 @@ export const awards: { name: string; detail: string; year: string | null }[] = [
 export const contact = {
   heading: "Contact",
   helper:
-    "Email is the easiest way to reach me. I am open to internships, research, and project work.",
+    "Email is the easiest way to reach me. I am looking for a Summer 2027 internship, and I am open to research and project work.",
   rows: [
     { label: "Email", display: "jai.dilbaghi@gmail.com", href: "mailto:jai.dilbaghi@gmail.com" },
     { label: "LinkedIn", display: "/in/jaidilbaghi", href: LINKEDIN_URL },

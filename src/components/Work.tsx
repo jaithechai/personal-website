@@ -54,9 +54,6 @@ const projects = [
       "Presented to faculty and graduate mentors",
     ],
     tech: "Python / scikit-learn / GridSearchCV / Seaborn / Computer Vision",
-    image: "/work-cnn.png",
-    imgW: 952,
-    imgH: 640,
   },
   {
     title: "Gym Form Classifier",

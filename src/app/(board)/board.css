@@ -260,7 +260,7 @@
 /* hero */
 .pb-hero {
   position: relative;
-  height: 200svh;
+  height: 150svh;
 }
 .pb-hero-stage {
   position: sticky;
@@ -341,6 +341,30 @@
   font-size: 17vw;
   line-height: 0.9;
   color: var(--pb-silk);
+}
+
+.pb-hero-focus {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + max(9vw, 16vmin) + 24px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(92vw, 720px);
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--pb-deep);
+  text-align: center;
+  pointer-events: none;
+  font-family: var(--pb-f-body), system-ui, sans-serif;
+  font-size: clamp(15px, 1.6vw, 20px);
+  line-height: 1.35;
+  color: #f3f1e7;
+}
+
+.pb-hero-seeking {
+  display: block;
+  margin-top: 4px;
+  color: #e3b555;
 }
 
 /* main trace */
@@ -1318,6 +1342,10 @@
     padding: 7px 8px;
     font-size: 10px;
     letter-spacing: 0.04em;
+  }
+  /* The layer toggles are decorative and would cover a fifth of a phone screen with the nav. */
+  .pb-layers {
+    display: none;
   }
 }
 

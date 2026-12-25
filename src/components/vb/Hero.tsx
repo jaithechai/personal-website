@@ -162,6 +162,10 @@ export default function Hero() {
         <motion.h1 className="pb-hero-name" style={reduce ? undefined : { opacity: nameOp }}>
           {person.name.toUpperCase()}
         </motion.h1>
+        <motion.p className="pb-hero-focus" style={reduce ? undefined : { opacity: nameOp }}>
+          {person.focus}
+          <span className="pb-hero-seeking">{person.seeking}</span>
+        </motion.p>
       </div>
     </section>
   );
